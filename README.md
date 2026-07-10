@@ -1,10 +1,5 @@
 software dependencies:
 
-opencv
-    download via terminal command: 
-    pip install opencv-contrib-python
-    or brew 
+pip install opencv-contrib-python
 
-
-numpy
-    download via terminal command: pip install numpy
+pip install numpy
