@@ -15,6 +15,7 @@ TABLE_BOARD_DICTIONARY = cv2.aruco.DICT_5X5_50
 IMAGES_FOLDER = "images_folder"
 MINIMUM_GOOD_IMAGES = 6
 
+# one time setup
 AZIMUTH_OFFSET_DEGREES = 0.0
 
 
@@ -108,10 +109,6 @@ def measure_azimuth_and_tilt(image_paths, panel_board, panel_detector, table_boa
         panel_rotation = get_board_rotation(photo_grey, panel_board, panel_detector, camera_matrix, distortion_coefficients)
         table_rotation = get_board_rotation(photo_grey, table_board, table_detector, camera_matrix, distortion_coefficients)
 
-        if panel_rotation is None or table_rotation is None:
-            print(f"  skipped for measurement: {os.path.basename(path)} (one or both boards not found)")
-            continue
-
         panel_normal_camera_frame = panel_rotation[:, 2]
         panel_normal_table_frame = table_rotation.T @ panel_normal_camera_frame
 
@@ -124,7 +121,7 @@ def measure_azimuth_and_tilt(image_paths, panel_board, panel_detector, table_boa
         used_count += 1
 
     if used_count == 0:
-        print("Could not measure any photos — check that both boards are visible and unobstructed.")
+        print("Could not measure any photos check that both boards are visible and unobstructed.")
         sys.exit(1)
 
     average_tilt = float(np.mean(tilt_readings))
@@ -154,12 +151,10 @@ def main():
         camera_matrix, distortion_coefficients
     )
 
-    print()
-    print("=" * 40)
     print(f"  Photos used: {used_count} of {len(image_paths)}")
     print(f"  Azimuth: {average_azimuth:.1f} degrees")
     print(f"  Tilt:    {average_tilt:.1f} degrees  (+/- {tilt_spread:.1f} spread across photos)")
-    print("=" * 40)
+  
 
     if tilt_spread > 2.0:
         print()
